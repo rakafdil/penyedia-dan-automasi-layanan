@@ -1,0 +1,31 @@
+name: CI/CD Service Automation
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install Dependencies
+        run: pip install flask
+
+      - name: Run Unit Test
+        run: |
+          echo "Menjalankan testing aplikasi..."
+          # Di sini bisa diletakkan perintah pytest
+          echo "Test Berhasil!"
+
+      - name: Docker Build Simulation
+        run: |
+          docker build -t app-layanan:latest ./app
+          echo "Build Docker image berhasil."

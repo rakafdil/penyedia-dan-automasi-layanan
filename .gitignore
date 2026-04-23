@@ -1,0 +1,18 @@
+# Python environment & cache
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Terraform state & lock files
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.tfstate.lock.info
+
+# Ansible
+*.retry
+
+# Sistem Operasi
+.DS_Store
+Thumbs.db
